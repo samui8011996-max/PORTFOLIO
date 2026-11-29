@@ -1,0 +1,231 @@
+{
+ "works": [
+  {
+   "file": "bipu-room.png",
+   "title": "BIPU-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "cynia-room.png",
+   "title": "CYNIA-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "dubi-room.png",
+   "title": "DUBI-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "night-street.png",
+   "title": "NIGHT STREET",
+   "tag": "委託・直播場景",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "healing-room.png",
+   "title": "HEALING-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "katsucoco-room.png",
+   "title": "KATSUCOCO-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "ikaro-room.png",
+   "title": "IKARO-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "lililu-room.png",
+   "title": "LILILU-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "mimiri-room.png",
+   "title": "MIMIRI-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "omu-room.png",
+   "title": "OMU-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "plusone-room.png",
+   "title": "PLUSONE-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "matsuri-room.png",
+   "title": "MATSURI-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "xiaoe-room.png",
+   "title": "XIAOE-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1092,
+   "h": 1128,
+   "src": [
+    273,
+    282
+   ]
+  },
+  {
+   "file": "sabina-room.png",
+   "title": "SABINA-ROOM",
+   "tag": "委託・直播房間",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "renee-street.png",
+   "title": "RENEE STREET",
+   "tag": "委託・場景",
+   "w": 1064,
+   "h": 620,
+   "src": [
+    532,
+    310
+   ]
+  },
+  {
+   "file": "coffee-shop.png",
+   "title": "COFFEE SHOP",
+   "tag": "原創",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "halloween.png",
+   "title": "HALLOWEEN",
+   "tag": "原創",
+   "w": 798,
+   "h": 846,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "kitchen.png",
+   "title": "KITCHEN",
+   "tag": "原創",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  },
+  {
+   "file": "new-world.png",
+   "title": "新大陸",
+   "tag": "二創・遊戲場景",
+   "w": 1064,
+   "h": 1128,
+   "src": [
+    266,
+    282
+   ]
+  }
+ ],
+ "chibis": [
+  {
+   "file": "bipu.gif",
+   "title": "BIPU"
+  },
+  {
+   "file": "sabina.png",
+   "title": "SABINA"
+  },
+  {
+   "file": "dutch.png",
+   "title": "DUTCH"
+  },
+  {
+   "file": "ink.png",
+   "title": "INK"
+  }
+ ]
+}

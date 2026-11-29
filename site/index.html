@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奈四 / ARTE｜作品集</title>
+<meta name="description" content="奈四 / ARTE 的作品集：像素作品、Live2D 作品、插畫作品。">
+<meta property="og:title" content="奈四 / ARTE｜作品集">
+<meta property="og:description" content="像素直播房間、像素 V 皮、Live2D 模型與插畫。">
+<meta property="og:image" content="assets/l2d/sabrina-cover.jpg">
+<link rel="icon" href="assets/chibi/sabina.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/room-demo.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">奈四 <span>/ ARTE</span></a>
+  <nav>
+    <a class="is-here" href="index.html">首頁</a>
+    <a href="pixel.html">像素作品</a>
+    <a href="live2d.html">Live2D 作品</a>
+    <a href="illust.html">插畫作品</a>
+    <a href="#contact">委託聯絡</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro-band">
+    <p class="kicker">PIXEL ART · LIVE2D · ILLUSTRATION</p>
+    <h1>奈四 <span>/</span> ARTE</h1>
+    <p>為 VTuber 打造會動的小世界。像素 V 皮、直播房間、Live2D 模型與插畫，還有能放進直播畫面的互動小遊戲。</p>
+    <div class="intro-nav">
+      <a href="#room">試玩直播小房間</a><a href="#pixel">像素作品</a><a href="#l2d">Live2D 作品</a><a href="#illust">插畫作品</a>
+    </div>
+  </section>
+
+  <!-- 推薦：直播互動小房間 -->
+  <section id="room" class="band-room">
+    <div class="room-inner">
+      <div class="room-head">
+        <div>
+          <span class="rec">★ 推薦</span>
+          <h2>直播互動小房間</h2>
+          <p>放在直播畫面上的像素小遊戲。觀眾在聊天室打指令，房間就會飄出愛心、角色會回話。<br>這是網頁示範版，右邊是模擬的直播聊天室，你也可以自己留言試試看！</p>
+        </div>
+      </div>
+      <div class="room-demo">
+        <div class="room-left">
+          <div class="room-stage">
+            <canvas id="roomCanvas" class="px" aria-label="直播小房間遊戲畫面"></canvas>
+            <div class="room-loading" id="roomLoading">讀取中…</div>
+            <button class="play-cover" id="playCover" type="button" hidden>
+              <span class="play-btn">▶ 點我開始玩</span>
+              <span class="play-tip">走路・點家具互動・打字說話・戳愛心</span>
+            </button>
+          </div>
+          <form class="say-box" id="sayForm" hidden>
+            <input id="sayInput" maxlength="40" placeholder="讓角色說話（Enter 送出、Esc 取消）" autocomplete="off">
+          </form>
+          <div class="keys">
+            <span><kbd>WASD</kbd><kbd>↑↓←→</kbd>／點地板 走路</span>
+            <span>點床 睡覺</span>
+            <span>點家具／<kbd>空白鍵</kbd> 互動</span>
+            <span><kbd>Enter</kbd> 打字說話</span>
+            <span>點愛心 戳破</span>
+          </div>
+        </div>
+
+        <div class="yt" aria-label="模擬直播聊天室">
+          <div class="yt-head">
+            <span class="tab">熱門聊天室</span>
+            <span class="icons"><span>⋮</span><span>✕</span></span>
+          </div>
+          <div class="yt-pin">
+            <span class="av" style="background:#d66a78">奈</span>
+            <div>
+              <div class="pin-label">📌 已置頂</div>
+              <span class="yt-name owner">奈四 / ARTE</span><span class="yt-text">打 <b>!愛心</b> 讓房間飄愛心、<b>!打招呼</b> 和 <b>!加油</b> 角色會回你喔～</span>
+            </div>
+          </div>
+          <div class="yt-list" id="chatList" aria-live="polite"></div>
+          <div class="yt-input">
+            <div class="yt-me"><span class="av" style="background:#7e57c2">你</span><b>你</b></div>
+            <form class="yt-form" id="chatForm">
+              <input id="chatInput" maxlength="200" placeholder="聊天..." autocomplete="off">
+              <span class="yt-count" id="chatCount">0/200</span>
+              <button class="yt-send" aria-label="傳送">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg>
+              </button>
+            </form>
+            <div class="yt-chips">
+              <button data-cmd="!愛心">!愛心</button>
+              <button data-cmd="!打招呼">!打招呼</button>
+              <button data-cmd="!加油">!加油</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="room-note">
+        <h3>實際交付的成品</h3>
+        <ul>
+          <li>Windows 小視窗程式，可直接用 OBS「視窗擷取」放進直播畫面</li>
+          <li>連接你的 YouTube 直播聊天室，觀眾打指令就有反應（指令與台詞都能自訂）</li>
+          <li>沒操作時角色會自己在房間閒逛、隨機說話</li>
+          <li>房間、角色、家具互動都可以換成你的主題</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 像素：原本的像素配色 -->
+  <section id="pixel" class="band band-pixel">
+    <div class="band-inner">
+      <div class="media">
+        <div class="shot"><img class="px" src="assets/works/bipu-room.png" alt="像素直播房間 BIPU-ROOM"></div>
+        <div class="sticker" style="left:-34px; top:-38px; transform:rotate(-8deg)">
+          <video class="px" src="assets/pixel-vids/bipu.mp4" autoplay muted loop playsinline width="120" height="120" aria-label="像素 V 皮 BIPU"></video>
+        </div>
+        <div class="tag-card">
+          像素 V 皮＋直播房間
+          <b>會動的像素小世界</b>
+          眨眼、表情、頭髮物理，房間也能做燈光小動畫。
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="label">PIXEL</span>
+        <h2>像素作品</h2>
+        <p class="en">PIXEL WORKS</p>
+        <p class="desc">像素 V 皮、像素直播房間，還有可以在網頁上直接試玩的直播互動小房間。</p>
+        <div class="pills">
+          <a href="pixel.html#vskin">像素 V 皮</a>
+          <a href="pixel.html#rooms">直播房間</a>
+          <a href="#room">互動小房間</a>
+        </div>
+        <div class="thumbs">
+          <video class="px" src="assets/pixel-vids/cynia.mp4" autoplay muted loop playsinline aria-label="像素 V 皮 CYNIA"></video>
+          <img class="px" src="assets/works/night-street.png" alt="NIGHT STREET">
+          <img class="px" src="assets/works/mimiri-room.png" alt="MIMIRI-ROOM">
+        </div>
+        <a class="cta" href="pixel.html">看像素作品 ▶</a>
+      </div>
+    </div>
+    <img class="px-deco" src="assets/chibi/sabina.png" alt="" style="right:6%; top:40px; width:72px; height:72px">
+  </section>
+
+  <!-- Live2D：酒紅＋金色星芒 -->
+  <section id="l2d" class="band band-l2d band-flip">
+    <div class="band-inner">
+      <div class="media">
+        <span class="ribbon">NEW</span>
+        <div class="shot"><img src="assets/l2d/sabrina-cover.jpg" alt="Live2D 作品 Sabrina 蒸氣龐克"></div>
+        <div class="tag-card">
+          No. 01　蒸氣龐克
+          <b>Sabrina</b>
+          眼罩、齒輪帽、機械向日葵燈籠，每個細節都會隨動作擺動。
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="label">LIVE2D</span>
+        <h2>Live2D 作品</h2>
+        <p class="en">LIVE2D WORKS</p>
+        <p class="desc">從表情、手勢到裙擺與配件的物理擺動，讓角色在直播畫面上自然地活起來。</p>
+        <div class="pills">
+          <span>物理擺動</span><span>表情・手勢</span><span>配件換裝</span>
+        </div>
+        <a class="cta" href="live2d.html">觀看展示影片 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 插畫：奶油色 -->
+  <section id="illust" class="band band-illust">
+    <div class="band-inner">
+      <div class="media">
+        <div class="shot">ILLUSTRATION</div>
+      </div>
+      <div class="info-card">
+        <span class="label">ILLUST</span>
+        <h2>插畫作品</h2>
+        <p class="en">ILLUSTRATION</p>
+        <p class="desc">角色插畫與委託作品，整理中，敬請期待。</p>
+        <div class="pills"><span>角色插畫</span><span>委託作品</span></div>
+        <a class="cta" href="illust.html">看插畫作品 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band-contact">
+    <h2>委託聯絡</h2>
+    <p>像素 V 皮、直播房間、Live2D、插畫、直播互動小遊戲都歡迎洽詢。<br>歡迎附上參考圖、想要的風格和預計使用時間。</p>
+    <div class="contact-links" id="contactLinks"></div>
+
+    <h3 class="flow-title">委託流程</h3>
+    <ol class="flow">
+      <li><b>01</b><span>私訊</span><small>透過 Gmail 或 X 私訊<br>說明需求與參考圖</small></li>
+      <li><b>02</b><span>草圖</span><small>確認草圖後<br>支付訂金</small></li>
+      <li><b>03</b><span>修改</span><small>依草圖<br>討論修改</small></li>
+      <li><b>04</b><span>完稿</span><small>完成交付</small></li>
+    </ol>
+    <div class="terms">
+      <p><b>交期</b>兩個月內完成；需要提前或指定時間交件，可另外討論。</p>
+      <p><b>轉售</b>未經允許禁止轉售；轉售價格須由我制定。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot home-foot">
+  <p>© 奈四 / ARTE　作品僅供展示，請勿擅自使用。</p>
+</footer>
+<script src="js/site.js"></script>
+<script src="js/data.js"></script>
+<script src="js/room.js"></script>
+<script src="js/room-demo.js"></script>
+</body>
+</html>

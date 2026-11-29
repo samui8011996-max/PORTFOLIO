@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live2D 作品｜奈四 / ARTE</title>
+<meta name="description" content="奈四 / ARTE 的 Live2D 作品：Sabrina 蒸氣龐克。">
+<link rel="icon" href="assets/chibi/sabina.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/live2d.css">
+</head>
+<body class="l2d-page">
+<header class="topbar">
+  <a class="brand" href="index.html">奈四 <span>/ ARTE</span></a>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="pixel.html">像素作品</a>
+    <a class="is-here" href="live2d.html">Live2D 作品</a>
+    <a href="illust.html">插畫作品</a>
+    <a href="#contact">委託聯絡</a>
+  </nav>
+</header>
+
+<main class="l2d">
+  <header class="l2d-head">
+    <p class="eyebrow">LIVE2D WORKS</p>
+    <h1>Live2D 作品</h1>
+    <p class="intro">從表情、手勢到裙擺與配件的物理擺動，讓角色在直播畫面上自然地活起來。</p>
+  </header>
+
+  <article class="work">
+    <div class="video-frame">
+      <div class="video-wrap" id="videoWrap">
+        <iframe id="ytFrame"
+          src="https://www.youtube-nocookie.com/embed/VLSg0vZkIP4?autoplay=1&mute=1&loop=1&playlist=VLSg0vZkIP4&playsinline=1&rel=0&modestbranding=1"
+          title="Live2D 展示：Sabrina 蒸氣龐克"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="video-note">影片預設靜音播放，點影片右下角可以開聲音。</p>
+    </div>
+
+    <div class="work-info">
+      <p class="work-no">No. 01</p>
+      <h2>Sabrina <small>蒸氣龐克</small></h2>
+      <p>維多利亞風的蒸氣龐克少女。眼罩、齒輪帽、機械向日葵燈籠，每個細節都能隨動作擺動。</p>
+      <dl class="specs">
+        <div><dt>物理</dt><dd>頭髮・裙擺・披風・耳朵・燈籠</dd></div>
+        <div><dt>表情</dt><dd>害羞、生氣、愛心眼、陰影、吐舌…</dd></div>
+        <div><dt>手勢</dt><dd>比 YA、打招呼、揮手、麥克風、開槍</dd></div>
+        <div><dt>換裝</dt><dd>披風、帽子、貓耳、髮型、向日葵</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <p class="more">更多 Live2D 作品整理中。</p>
+
+  <section class="price" id="price">
+    <p class="eyebrow">COMMISSION</p>
+    <h2>Live2D V 皮委託價格</h2>
+    <p class="price-note">商用 ONLY</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>立繪＋拆分</h3>
+        <p class="amount"><small>NT$</small>15,000</p>
+        <p class="plan-desc">角色立繪繪製，並拆分成可以建模的圖層。</p>
+      </div>
+      <div class="plan plan-main">
+        <span class="plan-tag">推薦</span>
+        <h3>一條龍</h3>
+        <p class="amount"><small>NT$</small>20,000<small> 起</small></p>
+        <p class="plan-desc">立繪、拆分到建模全包，交付可以直接開台使用的模型。</p>
+      </div>
+      <div class="plan">
+        <h3>建模</h3>
+        <p class="amount"><small>NT$</small>10,000</p>
+        <p class="plan-desc">提供已拆分好的立繪，製作 Live2D 模型。</p>
+      </div>
+    </div>
+    <p class="price-foot">詳細內容歡迎 <a href="index.html#contact">委託聯絡</a> 洽詢報價。</p>
+  </section>
+
+  <section class="page-contact" id="contact">
+    <h2>委託聯絡</h2>
+    <p>歡迎附上參考圖、想要的風格和預計使用時間，私訊洽詢。</p>
+    <div class="contact-links"></div>
+    <p class="flow-link"><a href="index.html#contact">查看委託流程與規範 →</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© 奈四 / ARTE　作品僅供展示，請勿擅自使用。</p>
+</footer>
+<script>
+  // 直接開本機 html 檔時 YouTube 會擋（錯誤 153），提示要上線或用本機伺服器看
+  if (location.protocol === 'file:') {
+    document.getElementById('videoWrap').innerHTML =
+      '<div class="video-off">直接開啟本機檔案時 YouTube 無法播放。<br>網站上線後，或用本機伺服器開啟，就會正常自動播放。</div>';
+  }
+</script>
+<script src="js/site.js"></script>
+</body>
+</html>

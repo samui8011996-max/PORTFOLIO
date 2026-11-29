@@ -1,0 +1,68 @@
+/* 共用：字型、頂欄、頁尾。首頁與各分類頁另有自己的風格檔 */
+@font-face {
+  font-family: "Cubic11";
+  src: url("../assets/fonts/Cubic_11.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --ink: #2f2620;
+  --ink-soft: #7b6d61;
+  --bg: #faf6ef;
+  --card: #ffffff;
+  --line: #e6dccd;
+  --accent: #d66a78;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  --pixel: "Cubic11", "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+body { margin: 0; color: var(--ink); background: var(--bg); font: 16px/1.8 var(--sans); }
+a { color: inherit; }
+img { max-width: 100%; }
+.px, img.px, canvas.px, video.px { image-rendering: pixelated; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 32px;
+  background: rgba(250, 246, 239, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font: 600 20px/1 var(--serif); text-decoration: none; letter-spacing: 1px; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.topbar nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.topbar nav a { font-weight: 500; text-decoration: none; padding: 6px 12px; border-radius: 99px; font-size: 15px; color: var(--ink-soft); }
+.topbar nav a:hover { color: var(--ink); background: #efe6d8; }
+.topbar nav a.is-here { color: #fff; background: var(--ink); }
+
+.contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.contact-links a {
+  --ico-bg: var(--ink);
+  display: flex; align-items: center; gap: 14px; min-width: 230px; text-align: left; text-decoration: none;
+  background: #fff; color: var(--ink); border-radius: 14px; padding: 14px 20px 14px 14px; transition: transform 0.15s;
+  box-shadow: 0 8px 20px rgba(60, 40, 20, 0.08);
+}
+.contact-links a:hover { transform: translateY(-3px); }
+.contact-links .ico { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--ico-bg); color: #fff; display: flex; align-items: center; justify-content: center; }
+.contact-links .ico svg { width: 22px; height: 22px; }
+.contact-links .txt { display: flex; flex-direction: column; gap: 1px; line-height: 1.5; }
+.contact-links b { font-size: 15px; }
+.contact-links small { font-size: 13px; color: var(--ink-soft); }
+.contact-links .todo { color: inherit; opacity: 0.75; }
+
+/* 分頁最後的聯絡區 */
+.page-contact { text-align: center; padding: 64px 24px 72px; }
+.page-contact h2 { margin: 0 0 8px; }
+.page-contact p { margin: 0 auto 24px; max-width: 560px; }
+.page-contact .flow-link { margin: 22px auto 0; font-size: 14px; }
+
+.foot { text-align: center; padding: 32px 20px 48px; color: var(--ink-soft); font-size: 13px; border-top: 1px solid var(--line); }
+.foot p { margin: 2px 0; }
+
+@media (max-width: 560px) {
+  .topbar { padding: 10px 16px; flex-wrap: wrap; }
+  .topbar nav a { padding: 4px 8px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

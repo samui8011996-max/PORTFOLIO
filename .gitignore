@@ -1,0 +1,7 @@
+# 不上傳：備用素材、舊版、工具
+*-unused/
+*-backup/
+*-old/
+tools/
+node_modules/
+.wrangler/
