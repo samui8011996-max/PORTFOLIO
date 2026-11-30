@@ -159,7 +159,7 @@
 .vh-stage { position: relative; aspect-ratio: 798 / 846; overflow: hidden; filter: drop-shadow(6px 6px 0 rgba(61, 44, 28, 0.2)); }
 .vh-room { display: block; width: 100%; height: auto; }
 /* 角色：預設站在左下地毯旁的空地（房間原始像素 266×282 換算） */
-.vh-char { position: absolute; left: 18%; top: 72.5%; width: 20.2%; aspect-ratio: 330 / 314; background: no-repeat 0 0 / 900% 800%; image-rendering: pixelated; cursor: grab; touch-action: none; user-select: none; }
+.vh-char { position: absolute; left: 18%; top: 72.5%; width: 20.2%; aspect-ratio: 330 / 316; background: no-repeat 0 0 / 1000% 1000%; image-rendering: pixelated; cursor: grab; touch-action: none; user-select: none; }
 .vh-char.is-drag { cursor: grabbing; filter: drop-shadow(2px 4px 0 rgba(61, 44, 28, 0.25)); }
 .vh-info h3 { font: 28px/1.3 var(--pixel); margin: 0 0 12px; }
 .vh-info p { margin: 0 0 18px; }
@@ -167,18 +167,8 @@
 .vh-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .vh-btns .pbtn.is-on { background: var(--blue) !important; color: #fff; }
 @media (max-width: 760px) { .vskin-hero { grid-template-columns: 1fr; gap: 20px; padding: 16px; } }
-/* BIPU 待機：模型本身動作小，整隻再加一點左右晃、上下彈 */
-.vh-char { animation: vhIdle 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
-.vh-char.is-drag { animation-play-state: paused; }
-@keyframes vhIdle {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  25% { transform: translate(-3%, -4%) rotate(-3deg); }
-  50% { transform: translate(0, 0) rotate(0deg); }
-  75% { transform: translate(3%, -4%) rotate(3deg); }
 }
 @media (max-width: 600px) { .vskins { grid-template-columns: 1fr 1fr; gap: 12px; } .vskins .win { padding: 0 4px 4px; } .vskins .win-bar { height: 28px; font-size: 12px; } .vskins .win-bar i { width: 12px; height: 12px; border-width: 2px; } }
-/* BIPU 晃動：就算系統開了「減少動態」也保留 */
-@media (prefers-reduced-motion: reduce) { .vh-char { animation: vhIdle 2.4s ease-in-out infinite !important; } }
 
 /* 換表情的反應動作（播一次就回到待機晃動） */
 .vh-char.jolt-base { animation: joltNod 0.5s ease-out !important; }

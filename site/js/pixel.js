@@ -32,7 +32,7 @@ const VSKINS = [
 {
   const stage = $('#vhStage'), ch = $('#vhChar'), btns = document.querySelectorAll('#vhBtns button');
   if (stage && ch) {
-    const N = 72, FPS = 12, COLS = 9, ROWS = 8, DIR = 'assets/pixel-vids/bipu-room/';
+    const N = 100, FPS = 10, COLS = 10, ROWS = 10, DIR = 'assets/pixel-vids/bipu-room/';
     const urls = {};
     btns.forEach((b) => { const u = DIR + b.dataset.v + '.webp'; urls[b.dataset.v] = u; new Image().src = u; }); // 先載好，切換不會閃
     ch.style.backgroundImage = 'url(' + urls.base + ')';
