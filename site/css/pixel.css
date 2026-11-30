@@ -179,3 +179,17 @@
 @media (max-width: 600px) { .vskins { grid-template-columns: 1fr 1fr; gap: 12px; } .vskins .win { padding: 0 4px 4px; } .vskins .win-bar { height: 28px; font-size: 12px; } .vskins .win-bar i { width: 12px; height: 12px; border-width: 2px; } }
 /* BIPU 晃動：就算系統開了「減少動態」也保留 */
 @media (prefers-reduced-motion: reduce) { .vh-char { animation: vhIdle 2.4s ease-in-out infinite !important; } }
+
+/* 換表情的反應動作（播一次就回到待機晃動） */
+.vh-char.jolt-base { animation: joltNod 0.5s ease-out !important; }
+.vh-char.jolt-e1 { animation: joltJump 0.6s cubic-bezier(.3,1.6,.5,1) !important; }
+.vh-char.jolt-e2 { animation: joltTilt 0.8s ease-in-out !important; }
+.vh-char.jolt-e3 { animation: joltCool 0.7s ease-out !important; }
+.vh-char.jolt-e4 { animation: joltHop 0.8s ease-out !important; }
+.vh-char.jolt-e5 { animation: joltShake 0.6s ease-in-out !important; }
+@keyframes joltNod { 30% { transform: translateY(5%) scaleY(0.94); } 70% { transform: translateY(-3%); } }
+@keyframes joltJump { 0% { transform: scaleY(0.85) translateY(4%); } 35% { transform: translateY(-22%) scaleY(1.06); } 70% { transform: translateY(0) scaleY(0.92); } 100% { transform: none; } }
+@keyframes joltTilt { 25% { transform: rotate(-14deg) translateX(-4%); } 55% { transform: rotate(-12deg) translateX(-4%); } 80% { transform: rotate(4deg); } 100% { transform: none; } }
+@keyframes joltCool { 20% { transform: translateY(-6%) rotate(8deg); } 45% { transform: translateY(0) rotate(-6deg) scale(1.05); } 70% { transform: rotate(3deg); } 100% { transform: none; } }
+@keyframes joltHop { 15% { transform: translateY(-14%) rotate(-6deg); } 35% { transform: translateY(0) scaleY(0.92); } 55% { transform: translateY(-10%) rotate(6deg); } 75% { transform: translateY(0) scaleY(0.95); } 100% { transform: none; } }
+@keyframes joltShake { 10%, 50%, 90% { transform: translateX(-7%) rotate(-6deg); } 30%, 70% { transform: translateX(7%) rotate(6deg); } 100% { transform: none; } }
