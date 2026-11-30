@@ -159,7 +159,7 @@
 .vh-stage { position: relative; aspect-ratio: 798 / 846; overflow: hidden; filter: drop-shadow(6px 6px 0 rgba(61, 44, 28, 0.2)); }
 .vh-room { display: block; width: 100%; height: auto; }
 /* 角色：預設站在左下地毯旁的空地（房間原始像素 266×282 換算） */
-.vh-char { position: absolute; left: 18%; top: 72.7%; width: 18.8%; aspect-ratio: 494 / 491; background: no-repeat 0 0 / 1000% 1000%; image-rendering: auto; cursor: grab; touch-action: none; user-select: none; }
+.vh-char { position: absolute; left: 18.1%; top: 72.6%; width: 21%; aspect-ratio: 413 / 368; background: no-repeat 0 0 / 1000% 1000%; image-rendering: auto; cursor: grab; touch-action: none; user-select: none; }
 .vh-char.is-drag { cursor: grabbing; filter: drop-shadow(2px 4px 0 rgba(61, 44, 28, 0.25)); }
 .vh-info h3 { font: 28px/1.3 var(--pixel); margin: 0 0 12px; }
 .vh-info p { margin: 0 0 18px; }
@@ -168,5 +168,5 @@
 .vh-btns .pbtn.is-on { background: var(--blue) !important; color: #fff; }
 @media (max-width: 760px) { .vskin-hero { grid-template-columns: 1fr; gap: 20px; padding: 16px; } }
 }
-@media (max-width: 600px) { .vskins { grid-template-columns: 1fr 1fr; gap: 12px; } .vskins .win { padding: 0 4px 4px; } .vskins .win-bar { height: 28px; font-size: 12px; } .vskins .win-bar i { width: 12px; height: 12px; border-width: 2px; } }
+@media (max-width: 760px) { .vskins { grid-template-columns: 1fr 1fr; gap: 12px; } .vskins .win { padding: 0 4px 4px; } .vskins .win-bar { height: 28px; font-size: 12px; } .vskins .win-bar i { width: 12px; height: 12px; border-width: 2px; } }
 
