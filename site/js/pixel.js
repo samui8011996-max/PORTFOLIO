@@ -49,11 +49,7 @@ const VSKINS = [
     btns.forEach((b) => b.addEventListener('click', () => {
       btns.forEach((x) => x.classList.toggle('is-on', x === b));
       ch.style.backgroundImage = 'url(' + urls[b.dataset.v] + ')';
-      // 換表情時整隻大動作晃一下（模型本身轉頭幅度很小，用這個補）
-      ch.classList.remove('jolt-' + ch.dataset.j); void ch.offsetWidth;
-      ch.dataset.j = b.dataset.v; ch.classList.add('jolt-' + b.dataset.v);
     }));
-    ch.addEventListener('animationend', () => { ch.classList.remove('jolt-' + ch.dataset.j); });
     // 拖曳
     let on = false, sx, sy, ox, oy;
     ch.addEventListener('pointerdown', (e) => {
