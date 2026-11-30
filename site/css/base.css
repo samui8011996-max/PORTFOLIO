@@ -17,7 +17,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }
-body { margin: 0; color: var(--ink); background: var(--bg); font: 16px/1.8 var(--sans); }
+body { overflow-x: clip; margin: 0; color: var(--ink); background: var(--bg); font: 16px/1.8 var(--sans); }
 a { color: inherit; }
 img { max-width: 100%; }
 .px, img.px, canvas.px, video.px { image-rendering: pixelated; }

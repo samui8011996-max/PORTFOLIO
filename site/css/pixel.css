@@ -176,3 +176,6 @@
   50% { transform: translate(0, 0) rotate(0deg); }
   75% { transform: translate(3%, -4%) rotate(3deg); }
 }
+@media (max-width: 600px) { .vskins { grid-template-columns: 1fr 1fr; gap: 12px; } .vskins .win { padding: 0 4px 4px; } .vskins .win-bar { height: 28px; font-size: 12px; } .vskins .win-bar i { width: 12px; height: 12px; border-width: 2px; } }
+/* BIPU 晃動：就算系統開了「減少動態」也保留 */
+@media (prefers-reduced-motion: reduce) { .vh-char { animation: vhIdle 2.4s ease-in-out infinite !important; } }

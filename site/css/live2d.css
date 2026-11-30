@@ -192,7 +192,7 @@
 
 /* 輪播：桌機一次兩張，手機一張；可滑動 */
 .carousel { position: relative; display: flex; align-items: center; gap: 14px; max-width: 1180px; margin: 0 auto; }
-.cr-track { flex: 1; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 20px 6px 30px; }
+.cr-track { flex: 1; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 20px 0 30px; overscroll-behavior-x: contain; }
 .cr-track::-webkit-scrollbar { display: none; }
 .cr-track > * { flex: 0 0 calc((100% - 28px) / 2); scroll-snap-align: start; margin: 0; display: flex; justify-content: center; align-items: flex-end; }
 .cr-btn { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line2); background: var(--card-bg, #fff); color: var(--title); font-size: 26px; line-height: 1; cursor: pointer; }

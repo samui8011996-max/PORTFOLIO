@@ -15,7 +15,9 @@
 .room-head h2 { font: 40px/1.15 var(--pixel); margin: 0 0 10px; }
 .room-head p { font: 16px/1.8 var(--pixel); color: var(--ink-soft); margin: 0; max-width: 640px; }
 /* 直播小房間 */
-.room-demo { display: grid; grid-template-columns: auto minmax(300px, 380px); gap: 28px; align-items: start; justify-content: start; }
+.room-demo { display: grid; grid-template-columns: auto minmax(300px, 380px); gap: 28px; align-items: start; justify-content: center; }
+.room-left { text-align: center; }
+.room-left .keys { justify-content: center; }
 .room-left { min-width: 0; }
 .room-stage { position: relative; display: inline-block; filter: drop-shadow(6px 6px 0 rgba(61, 44, 28, 0.22)); }
 .room-stage canvas { display: block; outline: none; image-rendering: pixelated; }

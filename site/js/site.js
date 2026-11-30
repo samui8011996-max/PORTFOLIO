@@ -30,7 +30,7 @@ document.querySelectorAll('.contact-links').forEach((box) => {
 const STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
 const bar = document.querySelector('.topbar');
 function keepBar() {
-  if (!bar || !innerWidth || matchMedia('(pointer: coarse)').matches) return;
+  if (!bar || !innerWidth || innerWidth < 760 || matchMedia('(pointer: coarse)').matches) { if (bar) bar.style.zoom = ''; return; }
   const raw = outerWidth / innerWidth;
   const z = STEPS.reduce((a, b) => (Math.abs(b - raw) < Math.abs(a - raw) ? b : a), 1);
   bar.style.zoom = z === 1 ? '' : String(1 / z);

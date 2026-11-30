@@ -200,8 +200,11 @@
   document.querySelectorAll('.carousel').forEach((c) => {
     const tr = c.querySelector('.cr-track'), prev = c.querySelector('.cr-prev'), next = c.querySelector('.cr-next');
     const upd = () => { prev.disabled = tr.scrollLeft < 4; next.disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 4; };
-    prev.onclick = () => tr.scrollBy({ left: -tr.clientWidth, behavior: 'smooth' });
-    next.onclick = () => tr.scrollBy({ left: tr.clientWidth, behavior: 'smooth' });
+    // 一頁 = 一次看到的張數 ×（卡片寬 + 間距），對齊到卡片開頭
+    const step = () => { const a = tr.children[0], b = tr.children[1]; const one = b ? b.offsetLeft - a.offsetLeft : tr.clientWidth; return one * Math.max(1, Math.round(tr.clientWidth / one)); };
+    const go = (d) => { const s = step(), one = tr.children[1] ? tr.children[1].offsetLeft - tr.children[0].offsetLeft : s; tr.scrollTo({ left: Math.round((tr.scrollLeft + d * s) / one) * one, behavior: 'smooth' }); };
+    prev.onclick = () => go(-1);
+    next.onclick = () => go(1);
     tr.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
   });
 
