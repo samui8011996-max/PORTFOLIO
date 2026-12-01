@@ -163,3 +163,13 @@
 }
 @media (max-width: 760px) { .vskins { grid-template-columns: 1fr 1fr; gap: 12px; } .vskins .win { padding: 0 4px 4px; } .vskins .win-bar { height: 28px; font-size: 12px; } .vskins .win-bar i { width: 12px; height: 12px; border-width: 2px; } }
 
+
+/* 委託聯絡：像素頁配色（米色紙＋藍框，俐方體） */
+.pixel-page .band-contact {
+  --c-bg: var(--paper); --c-text: var(--ink); --c-soft: var(--ink-soft); --c-card: #fff; --c-cardtext: var(--ink); --c-cardsoft: var(--ink-soft);
+  --c-ico: var(--blue-d); --c-step: #fff; --c-stepline: var(--ink); --c-num: var(--blue-d); --c-term: #fff; --c-chip: var(--blue-d); --c-chiptext: #fff;
+  border-top: 4px solid var(--ink); font-family: var(--pixel);
+}
+.pixel-page .band-contact h2, .pixel-page .band-contact .flow-title, .pixel-page .band-contact .flow span { font-family: var(--pixel); font-weight: 400; }
+.pixel-page .band-contact .contact-links a, .pixel-page .band-contact .flow li, .pixel-page .band-contact .terms p { border-radius: 0; border: 3px solid var(--ink); box-shadow: 4px 4px 0 rgba(61, 44, 28, 0.25); }
+.pixel-page .band-contact .contact-links .ico, .pixel-page .band-contact .terms b { border-radius: 0; }

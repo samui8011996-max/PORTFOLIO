@@ -245,3 +245,15 @@
   .mb-spread img { width: 100%; }
   .mb-spread:not(.single) img:first-child { box-shadow: none; border-right: 0; border-bottom: 1px solid #eee; }
 }
+
+/* 委託聯絡：Live2D 夜間玫瑰；插畫淺色玫瑰 */
+.l2d-page .band-contact {
+  --c-bg: #261c1f; --c-text: var(--title); --c-soft: var(--soft); --c-card: #33272a; --c-cardtext: var(--title); --c-cardsoft: var(--soft);
+  --c-ico: var(--accent); --c-step: rgba(255, 255, 255, 0.04); --c-stepline: var(--line2); --c-num: var(--accent); --c-term: rgba(255, 255, 255, 0.05); --c-chip: var(--accent); --c-chiptext: #2a1d20;
+  border-top: 1px solid var(--line);
+}
+.l2d-page.ill-page .band-contact {
+  --c-bg: #f4e6e1; --c-text: var(--title); --c-soft: var(--soft); --c-card: #fff; --c-cardtext: var(--title); --c-cardsoft: var(--soft);
+  --c-ico: var(--accent); --c-step: rgba(255, 255, 255, 0.65); --c-stepline: #ead3cc; --c-num: var(--accent); --c-term: rgba(255, 255, 255, 0.6); --c-chip: var(--accent); --c-chiptext: #fff;
+  border-top: 0;
+}
