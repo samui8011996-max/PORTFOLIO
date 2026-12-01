@@ -17,10 +17,10 @@
   <a class="brand" href="index.html">奈四 <span>/ ARTE</span></a>
   <nav>
     <a href="index.html">首頁</a>
-    <a href="pixel.html">像素作品</a>
-    <a href="live2d.html">Live2D 作品</a>
-    <a class="is-here" href="illust.html">插畫作品</a>
-    <a href="#contact">委託聯絡</a>
+    <a href="pixel.html">像素<span class="nl">作品</span></a>
+    <a href="live2d.html">Live2D<span class="nl"> 作品</span></a>
+    <a class="is-here" href="illust.html">插畫<span class="nl">作品</span></a>
+    <a href="#contact"><span class="nl">委託</span>聯絡</a>
   </nav>
 </header>
 
@@ -176,32 +176,65 @@
     </div>
   </section>
 
-  <section class="page-contact" id="contact">
-    <h2>委託聯絡</h2>
-    <p>歡迎附上參考圖、想要的風格和預計使用時間，私訊洽詢。</p>
-    <div class="contact-links"></div>
-    <p class="flow-link"><a href="index.html#contact">查看委託流程與規範 →</a></p>
-  </section>
 </main>
+
+<section id="contact" class="band-contact">
+  <h2>委託聯絡</h2>
+  <p>像素 V 皮、直播房間、Live2D、插畫、直播互動小遊戲都歡迎洽詢。<br>歡迎附上參考圖、想要的風格和預計使用時間。</p>
+  <div class="contact-links"></div>
+
+  <h3 class="flow-title">委託流程</h3>
+  <ol class="flow">
+    <li><b>01</b><span>私訊</span><small>透過 Gmail 或 X 私訊<br>說明需求與參考圖</small></li>
+    <li><b>02</b><span>草圖</span><small>確認草圖後<br>支付訂金</small></li>
+    <li><b>03</b><span>修改</span><small>依草圖<br>討論修改</small></li>
+    <li><b>04</b><span>完稿</span><small>完成交付<br>支付尾款</small></li>
+  </ol>
+  <div class="terms">
+    <p><b>交期</b>兩個月內完成；需要提前或指定時間交件，可另外討論。</p>
+    <p><b>價格</b>價格統一，一律可商用，不分商用與非商用。</p>
+    <p><b>修改</b>完稿後如需再修改，視情況酌收修改費。</p>
+    <p><b>轉售</b>未經允許禁止轉售；轉售價格須由我方制定。</p>
+    <p><b>公開</b>若不希望作品刊登在作品集，請提前告知；無特殊需求，會在完成一個月後公開。</p>
+  </div>
+</section>
 
 <footer class="foot"><p>© 奈四 / ARTE　作品僅供展示，請勿擅自使用。</p></footer>
 
 <dialog id="lb" class="ill-lb">
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
   <button class="lb-close" id="lbClose" aria-label="關閉">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一張">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="下一張">›</button>
 </dialog>
 <script>
   const lb = document.getElementById('lb');
-  function zoom(src, cap) { document.getElementById('lbImg').src = src; document.getElementById('lbCap').textContent = cap || ''; lb.showModal(); }
-  document.querySelectorAll('.cr-track img, .bg-hero img, .bg-masonry img').forEach((im) => { im.addEventListener('click', () => zoom(im.src, '')); });
+  // 放大看：同一區的圖可以左右一張一張滑（按鈕、鍵盤、手指滑）
+  let lbList = [], lbI = 0;
+  const lbImg = document.getElementById('lbImg');
+  function lbShow() { lbImg.src = lbList[lbI]; document.getElementById('lbCap').textContent = lbList.length > 1 ? (lbI + 1) + ' / ' + lbList.length : ''; }
+  function zoomList(list, i) { lbList = list; lbI = i; lbShow(); document.getElementById('lbPrev').hidden = document.getElementById('lbNext').hidden = list.length < 2; if (!lb.open) lb.showModal(); }
+  function zoom(src) { zoomList([src], 0); }
+  const lbGo = (d) => { if (lbList.length < 2) return; lbI = (lbI + d + lbList.length) % lbList.length; lbShow(); };
+  document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); lbGo(-1); };
+  document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); lbGo(1); };
+  lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') lbGo(-1); if (e.key === 'ArrowRight') lbGo(1); });
+  let lbX = null;
+  lb.addEventListener('touchstart', (e) => { lbX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => { if (lbX === null) return; const dx = e.changedTouches[0].clientX - lbX; if (Math.abs(dx) > 40) lbGo(dx < 0 ? 1 : -1); lbX = null; });
+  document.querySelectorAll('.ill-sec').forEach((sec) => {
+    const imgs = [...sec.querySelectorAll('.cr-track img, .bg-hero img, .bg-masonry img')];
+    imgs.forEach((im, i) => im.addEventListener('click', () => zoomList(imgs.map((x) => x.src), i)));
+  });
 
   // 輪播：按鈕一次翻一頁（桌機兩張、手機一張）
   document.querySelectorAll('.carousel').forEach((c) => {
     const tr = c.querySelector('.cr-track'), prev = c.querySelector('.cr-prev'), next = c.querySelector('.cr-next');
     const upd = () => { prev.disabled = tr.scrollLeft < 4; next.disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 4; };
     // 一頁 = 一次看到的張數 ×（卡片寬 + 間距），對齊到卡片開頭
-    const step = () => { const a = tr.children[0], b = tr.children[1]; const one = b ? b.offsetLeft - a.offsetLeft : tr.clientWidth; return one * Math.max(1, Math.round(tr.clientWidth / one)); };
-    const go = (d) => { const s = step(), one = tr.children[1] ? tr.children[1].offsetLeft - tr.children[0].offsetLeft : s; tr.scrollTo({ left: Math.round((tr.scrollLeft + d * s) / one) * one, behavior: 'smooth' }); };
+    // 一格 = 下一欄卡片的距離（手機郵票是上下兩張一欄）
+    const one = () => { const x0 = tr.children[0].offsetLeft; const n = [...tr.children].find((c) => c.offsetLeft > x0 + 2); return n ? n.offsetLeft - x0 : tr.clientWidth; };
+    const go = (d) => { const o = one(), per = Math.max(1, Math.round(tr.clientWidth / o)); tr.scrollTo({ left: Math.round((tr.scrollLeft + d * per * o) / o) * o, behavior: 'smooth' }); };
     prev.onclick = () => go(-1);
     next.onclick = () => go(1);
     tr.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
@@ -211,7 +244,7 @@
   // 菜單：只放圖頁。桌機兩頁一組，手機一頁一頁翻
   const spread = document.getElementById('mbSpread');
   let page = 0;
-  const step = () => (innerWidth > 760 ? 2 : 1);
+  const step = () => 2; // 桌機左右兩頁，手機上下兩頁
   function showMenu(dir) {
     const n = MENU.length, st = step();
     page = Math.floor(page / st) * st;
@@ -221,7 +254,7 @@
     for (const i of pages) {
       const im = document.createElement('img');
       im.src = 'assets/illust/' + MENU[i]; im.alt = 'Q 版飯友第 ' + (i + 1) + ' 張'; im.width = 839; im.height = 1200;
-      im.onclick = () => zoom(im.src, im.alt);
+      im.onclick = () => zoomList(MENU.map((m) => 'assets/illust/' + m), i);
       spread.appendChild(im);
     }
     const last = pages[pages.length - 1];

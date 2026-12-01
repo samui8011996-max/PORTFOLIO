@@ -18,8 +18,6 @@
 }
 .ill-page .topbar nav a:hover { color: var(--title); }
 .ill-page .topbar nav a.is-here { color: #fff; background: var(--title); }
-.ill-page .contact-links a { background: #fff; }
-.ill-page .contact-links .ico { color: #fff; }
 .ill-page .masonry figure { background: #fff; box-shadow: 0 10px 26px rgba(80, 60, 40, 0.1); }
 .l2d-page .topbar { background: var(--bar); border-bottom-color: var(--line); }
 .l2d-page .brand { color: var(--brand); }
@@ -66,13 +64,6 @@
 .empty { text-align: center; padding: 96px 20px; border: 1px dashed var(--line2); border-radius: 18px; color: var(--soft); font: 500 16px var(--serif); letter-spacing: 4px; }
 
 /* 最後的聯絡區 */
-.l2d-page .page-contact { border-top: 1px solid var(--line); margin-top: 64px; }
-.l2d-page .page-contact h2 { font: 600 32px/1.3 var(--serif); color: var(--title); letter-spacing: 2px; }
-.l2d-page .page-contact p { color: var(--soft); }
-.l2d-page .contact-links a { background: transparent; color: var(--brand); border: 1px solid var(--line2); box-shadow: none; }
-.l2d-page .contact-links a:hover { border-color: var(--accent); }
-.l2d-page .contact-links .ico { background: var(--accent); color: var(--bg); }
-.l2d-page .contact-links small { color: var(--soft); }
 .l2d-page .flow-link a { color: var(--accent); }
 
 /* 委託價格 */
@@ -109,6 +100,11 @@
 .ill-lb figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 40px 24px; }
 .ill-lb img { max-width: 100%; max-height: calc(100vh - 120px); border-radius: 6px; }
 .ill-lb figcaption { color: #fff; font-size: 15px; }
+.ill-lb .lb-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.92); font-size: 28px; line-height: 1; cursor: pointer; }
+.ill-lb .lb-prev { left: 14px; }
+.ill-lb .lb-next { right: 14px; }
+.ill-lb .lb-nav[hidden] { display: none; }
+@media (max-width: 760px) { .ill-lb .lb-nav { width: 40px; height: 40px; font-size: 22px; top: auto; bottom: 18px; transform: none; } .ill-lb .lb-prev { left: calc(50% - 52px); } .ill-lb .lb-next { right: calc(50% - 52px); } }
 .ill-lb .lb-close { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; font-size: 18px; cursor: pointer; }
 
 /* 插畫頁分區 */
@@ -240,3 +236,12 @@
 .ill-sec { scroll-margin-top: 80px; }
 .plan-thumb.thumb-top img { object-position: center 0; }
 .plan-thumb.thumb-contain img { object-fit: contain; padding: 8px; }
+
+/* 手機：郵票明信片、菜單都改成上下兩張，左右滑換下一組 */
+@media (max-width: 760px) {
+  .cr-post .cr-track { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: 100%; gap: 18px 16px; }
+  .cr-post .cr-track > * { flex: none; }
+  .mb-spread { flex-direction: column; gap: 10px; max-width: 420px; }
+  .mb-spread img { width: 100%; }
+  .mb-spread:not(.single) img:first-child { box-shadow: none; border-right: 0; border-bottom: 1px solid #eee; }
+}
