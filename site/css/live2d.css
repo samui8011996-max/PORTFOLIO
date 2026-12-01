@@ -1,18 +1,18 @@
 /* Live2D 頁與插畫頁共用：深色、襯線字、細線框。兩頁排版相同，只換配色（變數） */
 .l2d-page {
-  /* 夜間版：和插畫頁同一套玫瑰色系 */
-  --bg: #1e1719; --bar: rgba(30, 23, 25, 0.92); --hover-bg: #34282b;
-  --line: #3d2f32; --line2: #5c464a;
-  --accent: #e58b98; --accent-rgb: 229, 139, 152; --accent-strong: #f4adb7;
+  /* 夜間版：和插畫頁同一套米金色系 */
+  --bg: #1c1814; --bar: rgba(28, 24, 20, 0.92); --hover-bg: #322a22;
+  --line: #3b3229; --line2: #5a4b3b;
+  --accent: #d8b878; --accent-rgb: 216, 184, 120; --accent-strong: #ecd29c;
   --title: #faefe6; --brand: #faefe6; --text: #f0e3da; --body: #d3c2b9; --dd: #e8dad1;
   --soft: #c3b0a7; --muted: #8f7c75;
   background: var(--bg); color: var(--text);
 }
-/* 插畫頁：同樣的排版，淺色＋玫瑰粉 */
+/* 插畫頁：同樣的排版，淺色＋米金 */
 .l2d-page.ill-page {
   --bg: #faf6ef; --bar: rgba(250, 246, 239, 0.94); --hover-bg: #efe6d8;
   --line: #e6dccd; --line2: #d9cbb6;
-  --accent: #d66a78; --accent-rgb: 214, 106, 120; --accent-strong: #c4505f;
+  --accent: #b8925a; --accent-rgb: 184, 146, 90; --accent-strong: #9c7743;
   --title: #2f2620; --brand: #2f2620; --text: #2f2620; --body: #5d5048; --dd: #3a2f27;
   --soft: #7b6d61; --muted: #9a8c7e;
 }
@@ -96,7 +96,7 @@
 .masonry figcaption { display: flex; justify-content: space-between; gap: 10px; }
 .masonry figcaption span { color: var(--title); }
 .ill-lb { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
-.ill-lb::backdrop { background: rgba(30, 24, 20, 0.88); }
+.ill-lb::backdrop { background: rgba(30, 24, 20, 0.96); }
 .ill-lb figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 40px 24px; }
 .ill-lb img { max-width: 100%; max-height: calc(100vh - 120px); border-radius: 6px; }
 .ill-lb figcaption { color: #fff; font-size: 15px; }
@@ -237,23 +237,24 @@
 .plan-thumb.thumb-top img { object-position: center 0; }
 .plan-thumb.thumb-contain img { object-fit: contain; padding: 8px; }
 
-/* 手機：郵票明信片、菜單都改成上下兩張，左右滑換下一組 */
+/* 手機版：郵票、餐點改成一張一張的小圖，上下兩張一組，左右滑換下一組（桌機不顯示） */
+.cr-mobile { display: none; }
 @media (max-width: 760px) {
-  .cr-post .cr-track { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: 100%; gap: 18px 16px; }
-  .cr-post .cr-track > * { flex: none; }
-  .mb-spread { flex-direction: column; gap: 10px; max-width: 420px; }
-  .mb-spread img { width: 100%; }
-  .mb-spread:not(.single) img:first-child { box-shadow: none; border-right: 0; border-bottom: 1px solid #eee; }
+  .cr-post, #menuBook { display: none; }
+  .cr-mobile { display: flex; }
+  .cr-mobile .cr-track { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: 100%; gap: 22px 16px; padding: 10px 0 20px; }
+  .cr-mobile .cr-track > * { flex: none; height: 230px; display: flex; align-items: center; justify-content: center; }
+  .cr-mobile img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(80, 55, 35, 0.16)); }
 }
 
 /* 委託聯絡：Live2D 夜間玫瑰；插畫淺色玫瑰 */
 .l2d-page .band-contact {
-  --c-bg: #261c1f; --c-text: var(--title); --c-soft: var(--soft); --c-card: #33272a; --c-cardtext: var(--title); --c-cardsoft: var(--soft);
-  --c-ico: var(--accent); --c-step: rgba(255, 255, 255, 0.04); --c-stepline: var(--line2); --c-num: var(--accent); --c-term: rgba(255, 255, 255, 0.05); --c-chip: var(--accent); --c-chiptext: #2a1d20;
+  --c-bg: #221d18; --c-text: var(--title); --c-soft: var(--soft); --c-card: #2e2720; --c-cardtext: var(--title); --c-cardsoft: var(--soft);
+  --c-ico: var(--accent); --c-step: rgba(255, 255, 255, 0.04); --c-stepline: var(--line2); --c-num: var(--accent); --c-term: rgba(255, 255, 255, 0.05); --c-chip: var(--accent); --c-chiptext: #241c14;
   border-top: 1px solid var(--line);
 }
 .l2d-page.ill-page .band-contact {
-  --c-bg: #f4e6e1; --c-text: var(--title); --c-soft: var(--soft); --c-card: #fff; --c-cardtext: var(--title); --c-cardsoft: var(--soft);
-  --c-ico: var(--accent); --c-step: rgba(255, 255, 255, 0.65); --c-stepline: #ead3cc; --c-num: var(--accent); --c-term: rgba(255, 255, 255, 0.6); --c-chip: var(--accent); --c-chiptext: #fff;
+  --c-bg: #f2e9dc; --c-text: var(--title); --c-soft: var(--soft); --c-card: #fff; --c-cardtext: var(--title); --c-cardsoft: var(--soft);
+  --c-ico: var(--accent); --c-step: rgba(255, 255, 255, 0.65); --c-stepline: #e6d8c3; --c-num: var(--accent); --c-term: rgba(255, 255, 255, 0.6); --c-chip: var(--accent); --c-chiptext: #fff;
   border-top: 0;
 }
