@@ -3,9 +3,9 @@
   /* 夜間版：和插畫頁同一套緋紅色系 */
   --bg: #1c1814; --bar: rgba(28, 24, 20, 0.92); --hover-bg: #322a22;
   --line: #3b3229; --line2: #5a4b3b;
-  --accent: #e0625f; --accent-rgb: 224, 98, 95; --accent-strong: #f08a84;
-  --title: #faefe6; --brand: #faefe6; --text: #f0e3da; --body: #d3c2b9; --dd: #e8dad1;
-  --soft: #c3b0a7; --muted: #8f7c75;
+  --accent: #c8352f; --accent-rgb: 200, 53, 47; --accent-strong: #dd4a3c;
+  --title: #f4ede4; --brand: #f4ede4; --text: #ebe3d8; --body: #cfc5b8; --dd: #e3dacd;
+  --soft: #b8ad9f; --muted: #857a6e;
   background: var(--bg); color: var(--text);
 }
 /* 插畫頁：同樣的排版，淺色＋緋紅 */
