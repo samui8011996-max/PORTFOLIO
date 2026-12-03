@@ -1,18 +1,18 @@
 /* Live2D 頁與插畫頁共用：深色、襯線字、細線框。兩頁排版相同，只換配色（變數） */
 .l2d-page {
-  /* 夜間版：和插畫頁同一套米金色系 */
+  /* 夜間版：和插畫頁同一套緋紅色系 */
   --bg: #1c1814; --bar: rgba(28, 24, 20, 0.92); --hover-bg: #322a22;
   --line: #3b3229; --line2: #5a4b3b;
-  --accent: #d8b878; --accent-rgb: 216, 184, 120; --accent-strong: #ecd29c;
+  --accent: #e0625f; --accent-rgb: 224, 98, 95; --accent-strong: #f08a84;
   --title: #faefe6; --brand: #faefe6; --text: #f0e3da; --body: #d3c2b9; --dd: #e8dad1;
   --soft: #c3b0a7; --muted: #8f7c75;
   background: var(--bg); color: var(--text);
 }
-/* 插畫頁：同樣的排版，淺色＋米金 */
+/* 插畫頁：同樣的排版，淺色＋緋紅 */
 .l2d-page.ill-page {
   --bg: #faf6ef; --bar: rgba(250, 246, 239, 0.94); --hover-bg: #efe6d8;
   --line: #e6dccd; --line2: #d9cbb6;
-  --accent: #b8925a; --accent-rgb: 184, 146, 90; --accent-strong: #9c7743;
+  --accent: #b5363b; --accent-rgb: 181, 54, 59; --accent-strong: #8f262b;
   --title: #2f2620; --brand: #2f2620; --text: #2f2620; --body: #5d5048; --dd: #3a2f27;
   --soft: #7b6d61; --muted: #9a8c7e;
 }
@@ -250,7 +250,7 @@
 /* 委託聯絡：Live2D 夜間玫瑰；插畫淺色玫瑰 */
 .l2d-page .band-contact {
   --c-bg: #221d18; --c-text: var(--title); --c-soft: var(--soft); --c-card: #2e2720; --c-cardtext: var(--title); --c-cardsoft: var(--soft);
-  --c-ico: var(--accent); --c-step: rgba(255, 255, 255, 0.04); --c-stepline: var(--line2); --c-num: var(--accent); --c-term: rgba(255, 255, 255, 0.05); --c-chip: var(--accent); --c-chiptext: #241c14;
+  --c-ico: var(--accent); --c-step: rgba(255, 255, 255, 0.04); --c-stepline: var(--line2); --c-num: var(--accent); --c-term: rgba(255, 255, 255, 0.05); --c-chip: var(--accent); --c-chiptext: #fff;
   border-top: 1px solid var(--line);
 }
 .l2d-page.ill-page .band-contact {

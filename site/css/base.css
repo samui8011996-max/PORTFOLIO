@@ -10,7 +10,7 @@
   --bg: #faf6ef;
   --card: #ffffff;
   --line: #e6dccd;
-  --accent: #b8925a; /* 主題色：米金 */
+  --accent: #b5363b; /* 主題色：緋紅 */
   --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
   --sans: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
   --pixel: "Cubic11", "Microsoft JhengHei", sans-serif;
@@ -70,7 +70,7 @@ img { max-width: 100%; }
 /* 委託聯絡（四頁共用）：聯絡方式＋流程＋規範。顏色用變數，每頁配自己的色系 */
 .band-contact {
   --c-bg: #f3e8dc; --c-text: #3a2e26; --c-soft: #7b6d61; --c-card: #fff; --c-cardtext: #3a2e26; --c-cardsoft: #8a7b6e;
-  --c-ico: #b8925a; --c-step: rgba(255, 255, 255, 0.6); --c-stepline: #e3d3c2; --c-num: #a8834a; --c-term: rgba(255, 255, 255, 0.55); --c-chip: #b8925a; --c-chiptext: #fff;
+  --c-ico: #b5363b; --c-step: rgba(255, 255, 255, 0.6); --c-stepline: #e3d3c2; --c-num: #a32f34; --c-term: rgba(255, 255, 255, 0.55); --c-chip: #b5363b; --c-chiptext: #fff;
   background: var(--c-bg); color: var(--c-text); text-align: center; padding: 72px 24px 80px;
 }
 .band-contact h2 { font: 600 32px/1.3 var(--serif); margin: 0 0 10px; }

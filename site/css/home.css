@@ -1,7 +1,7 @@
 /* 首頁：每個分類一條全寬色塊，各自的主題色與裝飾 */
-.intro-band { text-align: center; padding: 64px 24px 56px; background: var(--bg); }
+.intro-band { text-align: center; padding: 44px 24px 40px; background: var(--bg); }
 .intro-band .kicker { font: 600 12px/1 var(--sans); letter-spacing: 5px; color: var(--accent); margin: 0 0 16px; }
-.intro-band h1 { font: 600 clamp(30px, 4.2vw, 46px)/1.1 var(--serif); margin: 0 0 10px; letter-spacing: 2px; }
+.intro-band h1 { font: 600 22px/1.2 var(--serif); margin: 0 0 8px; letter-spacing: 2px; }
 .about-link { display: inline-block; margin: 0 0 18px; padding: 5px 16px; border: 1px solid var(--accent); border-radius: 99px; color: var(--accent); font-size: 14px; text-decoration: none; letter-spacing: 2px; transition: background 0.2s, color 0.2s; }
 .about-link:hover { background: var(--accent); color: #fff; }
 .intro-band h1 span { color: var(--accent); }
