@@ -58,6 +58,32 @@
     </div>
   </article>
 
+  <article class="work work-2">
+    <div class="video-frame">
+      <div class="video-wrap" >
+        <iframe 
+          src="https://www.youtube-nocookie.com/embed/IFR0s_ddZvc?autoplay=1&mute=1&loop=1&playlist=IFR0s_ddZvc&playsinline=1&rel=0&modestbranding=1"
+          title="Live2D 展示：月餅醬"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="video-note">影片預設靜音播放，點影片右下角可以開聲音。</p>
+    </div>
+
+    <div class="work-info">
+      <figure class="model-snap"><img src="assets/l2d-yuebing.webp" alt="月餅醬 模型快照" width="700" height="1079" loading="lazy"><figcaption>MODEL SNAPSHOT</figcaption></figure>
+      <div class="work-text">
+      <p class="work-no">No. 02</p>
+      <h2>月餅醬 <small>哥德甜心</small></h2>
+      <p>粉紫雙馬尾的哥德少女，身邊跟著兩顆會咬人的鐵球和小翅膀，鎖鏈和裙擺都會跟著晃。</p>
+      <dl class="specs">
+        <div><dt>物理</dt><dd>雙馬尾・裙擺・翅膀・鎖鏈・鐵球</dd></div>
+        <div><dt>表情</dt><dd>哭哭、愛心眼、生氣、臉紅、吐舌</dd></div>
+        <div><dt>配件</dt><dd>眼鏡、鐵球、尾巴切換</dd></div>
+      </dl>
+      </div>
+    </div>
+  </article>
+
   <p class="more">更多 Live2D 作品整理中。</p>
 
   <section class="price" id="price">
@@ -114,8 +140,8 @@
 <script>
   // 直接開本機 html 檔時 YouTube 會擋（錯誤 153），提示要上線或用本機伺服器看
   if (location.protocol === 'file:') {
-    document.getElementById('videoWrap').innerHTML =
-      '<div class="video-off">直接開啟本機檔案時 YouTube 無法播放。<br>網站上線後，或用本機伺服器開啟，就會正常自動播放。</div>';
+    document.querySelectorAll('.video-wrap').forEach((w) => { w.innerHTML =
+      '<div class="video-off">直接開啟本機檔案時 YouTube 無法播放。<br>網站上線後，或用本機伺服器開啟，就會正常自動播放。</div>'; });
   }
 </script>
 <script src="js/site.js"></script>
