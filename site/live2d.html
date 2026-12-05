@@ -84,6 +84,25 @@
     </div>
   </article>
 
+  <article class="work work-2 work-3">
+    <div class="video-frame">
+      <div class="video-wrap video-soon"><div class="video-off">展示影片準備中</div></div>
+    </div>
+
+    <div class="work-info">
+      <figure class="model-snap"><img src="assets/l2d-unu.webp" alt="模型快照" width="464" height="1300" loading="lazy"><figcaption>MODEL SNAPSHOT</figcaption></figure>
+      <div class="work-text">
+      <p class="work-no">No. 03</p>
+      <h2><small>紅白黑街頭</small></h2>
+      <p>白髮少年，紅白黑的運動外套配上荊棘項圈和狗牌，袖口綁著紅色緞帶。</p>
+      <dl class="specs">
+        <div><dt>物理</dt><dd>頭髮・外套・緞帶・項鍊</dd></div>
+        <div><dt>表情</dt><dd>臉紅、陰影、星星眼、流淚</dd></div>
+      </dl>
+      </div>
+    </div>
+  </article>
+
   <p class="more">更多 Live2D 作品整理中。</p>
 
   <section class="price" id="price">
@@ -140,7 +159,7 @@
 <script>
   // 直接開本機 html 檔時 YouTube 會擋（錯誤 153），提示要上線或用本機伺服器看
   if (location.protocol === 'file:') {
-    document.querySelectorAll('.video-wrap').forEach((w) => { w.innerHTML =
+    document.querySelectorAll('.video-wrap:not(.video-soon)').forEach((w) => { w.innerHTML =
       '<div class="video-off">直接開啟本機檔案時 YouTube 無法播放。<br>網站上線後，或用本機伺服器開啟，就會正常自動播放。</div>'; });
   }
 </script>

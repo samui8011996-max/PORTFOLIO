@@ -276,17 +276,19 @@
 @media (max-width: 600px) { .about-me { flex-direction: column; text-align: center; padding: 28px 22px; gap: 18px; } .cats { gap: 28px; } .cats img { width: 140px; height: 140px; } }
 
 /* Live2D：左影片、右快照，介紹放下面（每個模型都一樣） */
-.l2d-page:not(.ill-page) .work { grid-template-columns: 1fr minmax(150px, 230px); grid-template-areas: "video snap" "text text"; gap: 30px 44px; align-items: center; }
+.l2d-page:not(.ill-page) .work { grid-template-columns: 1fr 280px; grid-template-areas: "video snap" "text text"; gap: 30px 44px; align-items: center; }
 .l2d-page:not(.ill-page) .work-info { display: contents; }
 .l2d-page:not(.ill-page) .video-frame { grid-area: video; }
-.model-snap { grid-area: snap; margin: 0; text-align: center; }
-.model-snap img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.5)); }
+.model-snap { grid-area: snap; margin: 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.model-snap img { display: block; height: clamp(300px, 34vw, 440px); width: auto; max-width: 300px; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.5)); }
 .model-snap figcaption { margin-top: 8px; font: 500 10px/1 var(--sans); letter-spacing: 3px; color: var(--muted); }
 .l2d-page:not(.ill-page) .work-text { grid-area: text; display: grid; grid-template-columns: 1fr 1.15fr; gap: 0 56px; align-items: start; }
 .l2d-page:not(.ill-page) .work-text > dl { grid-column: 2; grid-row: 1 / span 3; }
 @media (max-width: 760px) {
-  .l2d-page:not(.ill-page) .work { grid-template-columns: 1fr 110px; grid-template-areas: "video video" "text snap"; gap: 22px 16px; align-items: start; }
+  .model-snap img { height: 250px; max-width: 130px; }
+  .l2d-page:not(.ill-page) .work { grid-template-columns: 1fr 130px; grid-template-areas: "video video" "text snap"; gap: 22px 16px; align-items: start; }
   .l2d-page:not(.ill-page) .work-text { grid-template-columns: 1fr; }
   .l2d-page:not(.ill-page) .work-text > dl { grid-column: 1; grid-row: auto; }
 }
 .work-2 { margin-top: 72px; padding-top: 56px; border-top: 1px solid var(--line); }
+.work-3 .work-text h2 small { margin-top: 0; }
